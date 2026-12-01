@@ -504,35 +504,36 @@ if (terminal && VS.allowMotion()) {
    exists, otherwise keeps the animated vector mock)
 ========================================= */
 
-const designShowcase =
-    document.getElementById("designShowcase");
+/* =========================================
+   UI/UX DESIGN SHOWCASE
+========================================= */
+
+const designShowcase = document.getElementById("designShowcase");
 
 if (designShowcase) {
+    const designImg = designShowcase.querySelector("img");
+    const screenMock = document.querySelector(".screen-mock");
 
-    const designImg =
-        designShowcase.querySelector("img");
+    if (designImg) {
+        designImg.loading = "eager";
 
-    const screenMock =
-        document.querySelector(".screen-mock");
+        const showDesignImage = () => {
+            designShowcase.classList.add("loaded");
 
-    designImg.addEventListener("load", () => {
+            if (screenMock) {
+                screenMock.classList.add("hidden");
+            }
 
-        designShowcase.classList.add("loaded");
+            console.log("UI/UX showcase displayed successfully.");
+        };
 
-        if (screenMock) {
-            screenMock.classList.add("hidden");
+        designImg.addEventListener("load", showDesignImage);
+
+        if (designImg.complete && designImg.naturalWidth > 0) {
+            showDesignImage();
         }
-
-    });
-
-    designImg.addEventListener("error", () => {
-
-        designShowcase.remove();
-
-    });
-
+    }
 }
-
 
 /* =========================================
    CONSOLE MESSAGE

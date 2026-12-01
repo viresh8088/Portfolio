@@ -1735,16 +1735,16 @@ button {
 
 }
 
-.design-showcase img {
 
+.design-showcase img {
     width: 100%;
     height: 100%;
-
-    object-fit: cover;
-
+    object-fit: contain;
+    display: block;
+    background: #080d24;
     transition: transform 0.5s ease;
-
 }
+
 
 .design-screen:hover .design-showcase img {
 
